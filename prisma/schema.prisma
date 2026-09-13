@@ -14,6 +14,8 @@ model User {
   role         String   // 'geral' | 'logistica' | 'fiscal' | 'financeiro'
   nome         String
   createdAt    DateTime @default(now())
+
+  @@map("RefaturamentoUser")
 }
 
 model Solicitacao {
@@ -59,6 +61,8 @@ model Solicitacao {
 
   createdAt            DateTime @default(now())
   historico            HistoricoEtapa[]
+
+  @@map("RefaturamentoSolicitacao")
 }
 
 model HistoricoEtapa {
@@ -69,6 +73,8 @@ model HistoricoEtapa {
   acao          String
   usuario       String
   data          DateTime    @default(now())
+
+  @@map("RefaturamentoHistoricoEtapa")
 }
 
 model AuditLog {
@@ -77,4 +83,6 @@ model AuditLog {
   detalhe String   @db.Text
   usuario String
   data    DateTime @default(now())
+
+  @@map("RefaturamentoAuditLog")
 }

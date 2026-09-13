@@ -16,11 +16,22 @@ Financeiro**.
 ## Como publicar (Railway — mesmo serviço usado no Planner e no NexoNetiq)
 
 1. Crie um repositório no GitHub com esta pasta e suba o código.
-2. No [Railway](https://railway.app), **New Project → Deploy from GitHub repo** e selecione o repositório.
-   - Se preferir economizar (mesmo plano gratuito já usado), pode adicionar este app como **novo serviço dentro de um projeto Railway já existente** (igual foi feito com o app de Devolução).
-3. No projeto, clique em **New → Database → PostgreSQL**. O Railway injeta a variável `DATABASE_URL` automaticamente no serviço do app (confira em **Variables**).
-4. No serviço do app, em **Variables**, adicione:
-   - `JWT_SECRET` → um texto longo e aleatório (gere com `openssl rand -hex 32`)
+2. No [Railway](https://railway.app), adicione este app como **novo serviço dentro
+   do mesmo projeto que já tem o Planner** (clique no projeto → **+ New → GitHub
+   Repo** → selecione este repositório). Isso evita esbarrar no limite de bancos
+   Postgres do plano gratuito.
+3. **Não crie um Postgres novo.** Em vez disso, reaproveite o banco que o Planner
+   já usa:
+   - Clique no serviço **Postgres** do projeto → aba **Variables** → copie o valor
+     de `DATABASE_URL`.
+   - Vá no serviço deste app (Refaturamento) → aba **Variables** → adicione uma
+     variável `DATABASE_URL` colando o mesmo valor.
+   - As tabelas deste app usam nomes próprios (`RefaturamentoUser`,
+     `RefaturamentoSolicitacao` etc.), então não conflitam com as tabelas do
+     Planner (`User`, `PlannerData`) no mesmo banco.
+4. Ainda em **Variables**, adicione também:
+   - `JWT_SECRET` → um texto longo e aleatório (gere com `openssl rand -hex 32`,
+     **diferente** do JWT_SECRET do Planner)
    - `NODE_ENV` → `production`
 5. Em **Settings → Deploy**, confirme:
    - Build command: `npm install` (o Railway detecta sozinho)
@@ -30,8 +41,13 @@ Financeiro**.
    npx prisma migrate deploy
    npm run db:seed
    ```
-   Isso cria as tabelas e as 4 contas fixas com as senhas padrão (veja abaixo).
+   Isso cria as tabelas (com os nomes próprios acima) e as 4 contas fixas.
 7. Em **Settings → Networking**, clique em **Generate Domain** para receber o link público.
+
+> Se no futuro o projeto crescer e vocês quiserem separar de verdade os bancos
+> (por segurança ou organização), é só criar um Postgres dedicado quando o plano
+> pago ou mais recursos estiverem disponíveis — só trocar o `DATABASE_URL` e rodar
+> a migração de novo.
 
 ## Contas padrão (troque as senhas depois do primeiro acesso)
 | Papel | E-mail | Senha |
