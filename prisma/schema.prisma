@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  role         String   // 'geral' | 'logistica' | 'fiscal' | 'financeiro'
+  nome         String
+  createdAt    DateTime @default(now())
+}
+
+model Solicitacao {
+  id                  String   @id @default(cuid())
+  protocolo           String   @unique
+
+  solicitante         String
+  setorSolicitante    String
+  clienteOriginal     String
+  cnpjOriginal        String
+  notaFiscalOriginal  String
+  valorNota           String
+  mercadoriaSaiu      String   // 'sim' | 'nao'
+  novoDestinatario    String?
+  novoCnpj             String?
+  motivo               String   @db.Text
+
+  anexoNome            String?
+  anexoMediaType        String?
+  anexoBase64           String?  @db.Text
+
+  status               String   @default("Pendente") // Pendente | Aprovado | Reprovado
+  etapaAtual           String   @default("ADM")       // ADM | Logistica | Fiscal | Financeiro | Concluido
+  aprovador            String?
+  dataDecisao          DateTime?
+
+  logTipoRegularizacao String?
+  logComentario        String?  @db.Text
+  logConcluidoEm       DateTime?
+  logConcluidoPor      String?
+
+  fiscalChaveNfEntrada String?
+  fiscalPrecisaSefaz   Boolean  @default(false)
+  fiscalProtocoloSefaz String?
+  fiscalChaveNovaNfe   String?
+  fiscalComentario     String?  @db.Text
+  fiscalConcluidoEm    DateTime?
+  fiscalConcluidoPor   String?
+
+  finComentario        String?  @db.Text
+  finConcluidoEm       DateTime?
+  finConcluidoPor      String?
+
+  createdAt            DateTime @default(now())
+  historico            HistoricoEtapa[]
+}
+
+model HistoricoEtapa {
+  id            String      @id @default(cuid())
+  solicitacaoId String
+  solicitacao   Solicitacao @relation(fields: [solicitacaoId], references: [id], onDelete: Cascade)
+  etapa         String
+  acao          String
+  usuario       String
+  data          DateTime    @default(now())
+}
+
+model AuditLog {
+  id      String   @id @default(cuid())
+  tipo    String
+  detalhe String   @db.Text
+  usuario String
+  data    DateTime @default(now())
+}
