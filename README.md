@@ -1,4 +1,8 @@
-# Refaturamento — Grupo Nautika
+# Refaturamento
+
+> Fluxo de solicitação de refaturamento com aprovação sequencial ADM → Logística → Fiscal → Financeiro.
+
+![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white) ![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white) ![Prisma](https://img.shields.io/badge/Prisma-2D3748?logo=prisma&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
 
 App web com login por papel (ADM Geral, Logística, Fiscal, Financeiro), banco de
 dados real na nuvem e fluxo sequencial de aprovação: **ADM → Logística → Fiscal →
@@ -85,3 +89,11 @@ e a trilha de auditoria.
   no servidor, não só na interface.
 - O anexo (base64) nunca é incluído no endpoint de detalhe da solicitação; só sai
   pelo endpoint dedicado `/solicitacoes/:id/anexo`.
+
+---
+
+## Autoria
+
+Desenvolvido por **Daiane Caroline Laurenti**, estudante de Análise e Desenvolvimento de Sistemas.
+
+[GitHub](https://github.com/laurenti02) · dlaurenti764@gmail.com
